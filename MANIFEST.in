@@ -1,8 +1,0 @@
-include DATA_LICENSES.md
-include LICENSE
-include README.md
-include generate.py
-include pyproject.toml
-recursive-include sources *
-recursive-include src/elliptic_curve_databases/data *.db rank*
-recursive-include tests *.py

@@ -1,6 +1,6 @@
 [build-system]
-requires = ["setuptools>=77"]
-build-backend = "setuptools.build_meta"
+requires = ["meson-python==0.22.1", "meson==1.13.0"]
+build-backend = "mesonpy"
 
 [project]
 name = "elliptic-curve-databases"
@@ -32,19 +32,6 @@ test = ["pytest>=8"]
 Homepage = "https://github.com/sagemath/data-elliptic-curves"
 Repository = "https://github.com/sagemath/data-elliptic-curves"
 Issues = "https://github.com/sagemath/data-elliptic-curves/issues"
-
-[tool.setuptools]
-package-dir = {"" = "src"}
-include-package-data = true
-
-[tool.setuptools.packages.find]
-where = ["src"]
-
-[tool.setuptools.package-data]
-elliptic_curve_databases = [
-  "data/cremona/*.db",
-  "data/ellcurves/rank*",
-]
 
 [tool.pytest.ini_options]
 addopts = "-ra"

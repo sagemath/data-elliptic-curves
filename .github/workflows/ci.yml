@@ -21,11 +21,18 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-      - name: Install test tools
-        run: python -m pip install --upgrade pytest
-      - name: Install package
-        run: python -m pip install --editable .
+      - name: Install build and test tools
+        run: python -m pip install --upgrade build pytest twine
       - name: Check generated resources
         run: python generate.py --check
-      - name: Run tests
-        run: python -m pytest
+      - name: Build sdist, then wheel from sdist
+        run: python -m build
+      - name: Check distribution metadata
+        run: python -m twine check dist/*
+      - name: Install wheel
+        run: python -m pip install --no-deps dist/*.whl
+      - name: Test data generation
+        run: python -m pytest tests/test_generation.py
+      - name: Test installed resources outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: python -m pytest "$GITHUB_WORKSPACE/tests/test_resources.py"
