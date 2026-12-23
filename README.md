@@ -77,11 +77,16 @@ layout can vary across SQLite releases.
 ## Develop
 
 ```console
-python -m pip install -e '.[test]'
+python -m pip install build pytest
+python -m build
+python -m pip install dist/*.whl
 python generate.py --check
 python -m pytest
-python -m build
 ```
+
+The build uses meson-python and produces a pure-Python wheel from the source
+distribution. Commit changes before building an sdist: Meson includes the
+files from the current Git commit.
 
 After the data terms are confirmed, publishing is performed only by the
 `Release` GitHub Actions workflow when a GitHub Release is published.  The
